@@ -1,0 +1,13 @@
+# IDE
+.idea
+
+# Dependencies
+node_modules
+
+# Yarn Berry (без Zero-Install)
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/sdks

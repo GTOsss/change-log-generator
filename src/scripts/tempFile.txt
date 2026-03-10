@@ -1,0 +1,26 @@
+import { exec } from 'child_process';
+
+const runCmdCommand = (command: string): Promise<string> => {
+  return new Promise((resolve, reject) => {
+    exec(command, (error, stdout) => {
+      if (error) {
+        reject(error);
+        return;
+      }
+      resolve(stdout.trim());
+    });
+  });
+};
+
+const command = 'git diff --shortstat ' + commitData.shortHash + '^ ' + commitData.shortHash;
+commitData.changeStat = runCmdCommand(command);
+commitData.changeStat
+.then((value) => console.log('value', `|${command}|`, `|${value}|`))
+.catch((err) => console.log('err', err));
+
+console.log:
+value |git diff --shortstat 21f2380^ 21f2380| ||
+
+если скоприовать 'git diff --shortstat 21f2380^ 21f2380'
+то выведется:
+12 files changed, 167 insertions(+), 14 deletions(-)
